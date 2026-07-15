@@ -20,9 +20,21 @@
 //   produce its longer versions. What's the base case that "seeds" the list?
 // -------------------------------------------------------------
 
+// n = 2
+//
 function binaryStrings(n: number): string[] {
-  // TODO: your solution here (Style A: build from the child's returned list)
-  return [];
+  if (n === 0) return [""];
+
+  const smaller = binaryStrings(n - 1); // USE this return value
+  const results: string[] = [];
+
+  for (const s of smaller) {
+    // TODO: push s + "0" and s + "1"
+    results.push(s.concat("0"));
+    results.push(s.concat("1"));
+  }
+
+  return results;
 }
 
 // State your TIME and SPACE complexity here when done:
@@ -46,9 +58,7 @@ for (const [input, expected] of cases) {
   const result = binaryStrings(input);
   const ok = sortedKey(result) === sortedKey(expected);
   if (ok) passed++;
-  console.log(
-    `${ok ? "PASS" : "FAIL"}  binaryStrings(${input}) = ${JSON.stringify(result)}`
-  );
+  console.log(`${ok ? "PASS" : "FAIL"}  binaryStrings(${input}) = ${JSON.stringify(result)}`);
   if (!ok) console.log(`        expected (any order): ${JSON.stringify(expected)}`);
 }
 
